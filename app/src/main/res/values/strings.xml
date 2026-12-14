@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">AR Sky Guide</string>
+    <string name="camera_permission_reason">Camera access lets AR Sky Guide draw stars over your view.</string>
+</resources>
