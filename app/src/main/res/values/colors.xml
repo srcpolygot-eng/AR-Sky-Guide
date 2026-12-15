@@ -1,5 +1,10 @@
 <resources>
-    <color name="navy">#050B1C</color>
+    <color name="navy">#071625</color>
     <color name="cyan">#69E7FF</color>
     <color name="white">#FFFFFF</color>
+    <color name="panel">#081628</color>
+    <color name="settings_card">#10243A</color>
+    <color name="star">#FFFFFFFF</color>
+    <color name="planet">#FFFFC857</color>
+    <color name="satellite">#FF69E7FF</color>
 </resources>

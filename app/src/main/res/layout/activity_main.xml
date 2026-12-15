@@ -27,50 +27,74 @@
         android:id="@+id/topPanel"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
+        android:background="#B8081628"
         android:orientation="vertical"
         android:paddingStart="16dp"
-        android:paddingTop="18dp"
+        android:paddingTop="14dp"
         android:paddingEnd="16dp"
-        android:background="#88050B1C"
+        android:paddingBottom="10dp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent">
 
-        <TextView
-            android:layout_width="wrap_content"
+        <LinearLayout
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="AR SKY GUIDE"
-            android:textColor="@color/cyan"
-            android:textSize="13sp"
-            android:textStyle="bold"
-            android:letterSpacing="0.18" />
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
 
-        <TextView
-            android:id="@+id/headingText"
-            android:layout_width="wrap_content"
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="AR SKY GUIDE"
+                android:textColor="@color/cyan"
+                android:textSize="13sp"
+                android:textStyle="bold"
+                android:letterSpacing="0.18" />
+
+            <TextView
+                android:id="@+id/modeText"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="LIVE · GPS LOCK"
+                android:textColor="@color/cyan"
+                android:textSize="10sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
-            android:text="Waiting for orientation…"
-            android:textColor="@color/white"
-            android:textSize="20sp"
-            android:textStyle="bold" />
+            android:orientation="horizontal">
 
-        <TextView
-            android:id="@+id/statusText"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="2dp"
-            android:text="Point your phone around the sky"
-            android:textColor="#CCFFFFFF"
-            android:textSize="12sp" />
+            <TextView
+                android:id="@+id/headingText"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="AZ 142.4° SE   ALT +34.8°"
+                android:textColor="@color/white"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/statusText"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="3D FIX · MEDIUM PRECISION"
+                android:textColor="#9FE8FF"
+                android:textSize="8sp" />
+        </LinearLayout>
     </LinearLayout>
 
     <com.google.android.material.button.MaterialButtonToggleGroup
         android:id="@+id/simToggle"
         android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="12dp"
-        android:layout_marginBottom="18dp"
+        android:layout_height="48dp"
+        android:layout_marginStart="18dp"
+        android:layout_marginBottom="22dp"
         app:checkedButton="@+id/liveButton"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent"
@@ -79,69 +103,309 @@
         <Button
             android:id="@+id/liveButton"
             style="@style/Widget.MaterialComponents.Button.OutlinedButton"
-            android:layout_width="wrap_content"
+            android:layout_width="64dp"
             android:layout_height="48dp"
-            android:minWidth="88dp"
-            android:text="Live" />
+            android:minWidth="0dp"
+            android:padding="0dp"
+            android:text="LIVE"
+            android:textSize="11sp" />
 
         <Button
             android:id="@+id/simulateButton"
             style="@style/Widget.MaterialComponents.Button.OutlinedButton"
-            android:layout_width="wrap_content"
+            android:layout_width="88dp"
             android:layout_height="48dp"
-            android:minWidth="110dp"
-            android:text="Simulate" />
+            android:minWidth="0dp"
+            android:padding="0dp"
+            android:text="SIMULATE"
+            android:textSize="11sp" />
     </com.google.android.material.button.MaterialButtonToggleGroup>
 
-    <Button
-        android:id="@+id/resetButton"
-        android:layout_width="wrap_content"
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/filterButton"
+        style="@style/Widget.MaterialComponents.Button.OutlinedButton.Icon"
+        android:layout_width="48dp"
         android:layout_height="48dp"
-        android:layout_marginEnd="12dp"
-        android:layout_marginBottom="18dp"
-        android:text="Reset view"
-        android:textAllCaps="false"
+        android:layout_marginEnd="10dp"
+        android:layout_marginBottom="22dp"
+        android:contentDescription="Filter visible objects"
+        android:insetTop="0dp"
+        android:insetBottom="0dp"
+        android:text=""
+        app:icon="@drawable/ic_filter"
+        app:iconGravity="textStart"
+        app:iconPadding="0dp"
+        app:iconTint="@color/cyan"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/settingsButton"
+        style="@style/Widget.MaterialComponents.Button.OutlinedButton.Icon"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:layout_marginEnd="66dp"
+        android:layout_marginBottom="22dp"
+        android:contentDescription="Open settings"
+        android:insetTop="0dp"
+        android:insetBottom="0dp"
+        android:text=""
+        app:icon="@drawable/ic_settings"
+        app:iconGravity="textStart"
+        app:iconPadding="0dp"
+        app:iconTint="@color/cyan"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <TextView
+        android:id="@+id/hintText"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="18dp"
+        android:layout_marginBottom="84dp"
+        android:background="#AA081626"
+        android:paddingStart="10dp"
+        android:paddingTop="7dp"
+        android:paddingEnd="10dp"
+        android:paddingBottom="7dp"
+        android:text="Point your phone around the sky"
+        android:textColor="#CCFFFFFF"
+        android:textSize="11sp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
 
     <LinearLayout
         android:id="@+id/simControls"
         android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="12dp"
-        android:layout_marginEnd="12dp"
-        android:layout_marginBottom="18dp"
-        android:background="#D9050B1C"
+        android:layout_height="0dp"
+        android:background="#E6081628"
         android:orientation="vertical"
-        android:padding="12dp"
+        android:paddingStart="16dp"
+        android:paddingTop="18dp"
+        android:paddingEnd="16dp"
+        android:paddingBottom="18dp"
         android:visibility="gone"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent">
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/topPanel">
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="SENSOR SIMULATOR"
+            android:text="SENSOR SIMULATION"
             android:textColor="@color/cyan"
             android:textSize="12sp"
+            android:textStyle="bold"
+            android:letterSpacing="0.12" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="Simulating orientation and time playback"
+            android:textColor="#BFFFFFFF"
+            android:textSize="11sp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="18dp"
+            android:gravity="center"
+            android:orientation="horizontal">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="AZIMUTH"
+                    android:textColor="#88FFFFFF"
+                    android:textSize="9sp" />
+
+                <TextView
+                    android:id="@+id/azimuthValue"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="142.4°"
+                    android:textColor="@color/white"
+                    android:textSize="23sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="WIND"
+                    android:textColor="#88FFFFFF"
+                    android:textSize="9sp" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="PITCH"
+                    android:textColor="#88FFFFFF"
+                    android:textSize="9sp" />
+
+                <TextView
+                    android:id="@+id/pitchValue"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="+34.8°"
+                    android:textColor="@color/white"
+                    android:textSize="23sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="ELEVATION"
+                    android:textColor="#88FFFFFF"
+                    android:textSize="9sp" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="ROLL"
+                    android:textColor="#88FFFFFF"
+                    android:textSize="9sp" />
+
+                <TextView
+                    android:id="@+id/rollValue"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="−2.1°"
+                    android:textColor="@color/white"
+                    android:textSize="23sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="TILT"
+                    android:textColor="#88FFFFFF"
+                    android:textSize="9sp" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <com.arskyguide.app.AttitudeIndicatorView
+            android:id="@+id/attitudeIndicator"
+            android:layout_width="match_parent"
+            android:layout_height="150dp"
+            android:layout_marginTop="8dp" />
+
+        <TextView
+            android:id="@+id/simTimeText"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="8dp"
+            android:text="SIMULATED TIME  2026-11-19 17:45"
+            android:textColor="@color/white"
+            android:textSize="11sp"
             android:textStyle="bold" />
 
-        <TextView
-            android:id="@+id/attitudeText"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="6dp"
-            android:text="Azimuth 0° · Pitch 0° · Roll 0°"
-            android:textColor="@color/white"
-            android:textSize="13sp" />
+        <SeekBar
+            android:id="@+id/timeSeekBar"
+            android:layout_width="match_parent"
+            android:layout_height="40dp"
+            android:max="1439"
+            android:progress="1065"
+            android:progressTint="@color/cyan"
+            android:thumbTint="@color/cyan" />
 
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="6dp"
-            android:text="Drag the overlay to simulate pointing."
-            android:textColor="#BBFFFFFF"
-            android:textSize="11sp" />
+        <com.google.android.material.button.MaterialButtonToggleGroup
+            android:id="@+id/speedToggle"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            app:checkedButton="@+id/speed1x"
+            app:singleSelection="true">
+
+            <Button
+                android:id="@+id/speed025x"
+                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_weight="1"
+                android:minWidth="0dp"
+                android:text="0.25×"
+                android:textSize="11sp" />
+
+            <Button
+                android:id="@+id/speed1x"
+                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_weight="1"
+                android:minWidth="0dp"
+                android:text="1×"
+                android:textSize="11sp" />
+
+            <Button
+                android:id="@+id/speed4x"
+                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_weight="1"
+                android:minWidth="0dp"
+                android:text="4×"
+                android:textSize="11sp" />
+
+            <Button
+                android:id="@+id/speed10x"
+                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_weight="1"
+                android:minWidth="0dp"
+                android:text="10×"
+                android:textSize="11sp" />
+        </com.google.android.material.button.MaterialButtonToggleGroup>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="54dp"
+            android:layout_marginTop="10dp"
+            android:orientation="horizontal">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/simResetButton"
+                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                android:layout_width="0dp"
+                android:layout_height="52dp"
+                android:layout_marginEnd="6dp"
+                android:layout_weight="1"
+                android:text="RESET"
+                android:textSize="11sp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/applyButton"
+                android:layout_width="0dp"
+                android:layout_height="52dp"
+                android:layout_marginStart="6dp"
+                android:layout_weight="2"
+                android:text="▶  APPLY TO LIVE VIEW"
+                android:textSize="12sp" />
+        </LinearLayout>
     </LinearLayout>
 </androidx.constraintlayout.widget.ConstraintLayout>

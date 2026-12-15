@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="68dp"
+    android:gravity="center_vertical"
+    android:orientation="horizontal">
+
+    <View
+        android:id="@+id/objectIcon"
+        android:layout_width="8dp"
+        android:layout_height="8dp"
+        android:layout_marginEnd="14dp"
+        android:background="@drawable/object_dot" />
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/objectName"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Sirius"
+            android:textColor="@color/white"
+            android:textSize="13sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/objectDetails"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="3dp"
+            android:text="Canis Major · Mag −1.46 · Alt +42.1°"
+            android:textColor="#9FFFFFFF"
+            android:textSize="10sp" />
+    </LinearLayout>
+
+    <com.google.android.material.switchmaterial.SwitchMaterial
+        android:id="@+id/objectSwitch"
+        android:layout_width="wrap_content"
+        android:layout_height="48dp"
+        android:checked="true" />
+</LinearLayout>
